@@ -66,10 +66,5 @@ NOVA/
 
 Contributions, suggestions, and feedback are always welcome.
 
-## 📄 License
-
-This project is open-source and available under the MIT License.
-
----
 
 ⭐ If you like this project, consider giving it a star on GitHub!
