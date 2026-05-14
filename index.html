@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA: AI-Powered Antigravity Campus Navigation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Overlay -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-modal glass-panel">
+            <div class="brand auth-brand">
+                <div class="logo-orb"></div>
+                <h2>NOVA Access</h2>
+            </div>
+            
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active">Sign In</button>
+                <button id="tab-signup" class="auth-tab">Sign Up</button>
+            </div>
+
+            <form id="auth-form" class="auth-form">
+                <div class="input-group">
+                    <label for="auth-email">Email</label>
+                    <input type="email" id="auth-email" required placeholder="astronomer@jiet.edu">
+                </div>
+                <div class="input-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••">
+                </div>
+                <p id="auth-error" class="auth-error"></p>
+                <p id="auth-message" class="auth-message"></p>
+                <button type="submit" id="auth-submit-btn" class="ui-nav-btn auth-submit">Initialize Link</button>
+            </form>
+        </div>
+    </div>
+    <!-- Starry background container -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <div class="app-container">
+
+        <!-- Sidebar Legend -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="logo-orb"></div>
+                <h1>NOVA</h1>
+            </div>
+            <div class="tagline">Navigation Orbital Venture Assistant</div>
+            
+            <div class="orbit-links">
+                <button class="orbit-btn" data-orbit="central">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-central); margin-right: 8px; box-shadow: 0 0 5px var(--color-central);"></span> Central Facilities
+                </button>
+                <button class="orbit-btn" data-orbit="cse">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-cse); margin-right: 8px; box-shadow: 0 0 5px var(--color-cse);"></span> Computer Science
+                </button>
+                <button class="orbit-btn" data-orbit="civil">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-civil); margin-right: 8px; box-shadow: 0 0 5px var(--color-civil);"></span> Civil Engineering
+                </button>
+                <button class="orbit-btn" data-orbit="ee">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-ee); margin-right: 8px; box-shadow: 0 0 5px var(--color-ee);"></span> Electrical Engg
+                </button>
+                <button class="orbit-btn" data-orbit="aiml">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-aiml); margin-right: 8px; box-shadow: 0 0 5px var(--color-aiml);"></span> AI & ML
+                </button>
+                <button class="orbit-btn" data-orbit="me">
+                    <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background-color: var(--color-me); margin-right: 8px; box-shadow: 0 0 5px var(--color-me);"></span> Mechanical Engg
+                </button>
+            </div>
+            
+            <div class="status-panel">
+                <div class="status-item">
+                    <div class="status-dot online"></div>
+                    Systems Online
+                </div>
+                <div class="status-item">
+                    <div class="status-dot online" style="background: var(--color-aiml); box-shadow: 0 0 8px var(--color-aiml);"></div>
+                    AI Core Active
+                </div>
+                <button id="logout-btn" class="orbit-btn" style="margin-top: 10px; width: 100%; justify-content: center; border-color: var(--color-ee); color: var(--color-ee);">
+                    Disconnect (Logout)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Map Area -->
+        <main class="map-container glass-panel">
+            <div class="map-header">
+                <h2>Campus Navigation System</h2>
+                <div class="route-controls">
+                    <div class="select-group">
+                        <label for="source-select">Origin:</label>
+                        <select id="source-select" class="nav-select">
+                            <option value="entrance">Main Campus Entrance</option>
+                        </select>
+                        <span class="stuck-hint" style="font-size: 10px; color: var(--color-me); cursor: help; margin-left: -5px;" title="Lost? Click on any path line on the map to set your location there!">❓ Stuck? Click a path!</span>
+                    </div>
+                    <span class="route-arrow">➔</span>
+                    <div class="select-group">
+                        <label for="dest-select">Destination:</label>
+                        <select id="dest-select" class="nav-select">
+                            <option value="" disabled selected>Select Target Orbit...</option>
+                        </select>
+                    </div>
+                    <button id="ui-navigate-btn" class="ui-nav-btn">Plot Course</button>
+                </div>
+            </div>
+            <div id="campus-map" class="campus-map">
+                <!-- SVG map will be injected here by mapController.js -->
+            </div>
+        </main>
+
+        <!-- Chat Interface -->
+        <aside class="chat-container glass-panel">
+            <div class="chat-header">
+                <div class="ai-avatar"></div>
+                <div class="ai-info">
+                    <h3>NOVA Assistant</h3>
+                    <span>Ready for trajectory plotting</span>
+                </div>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will appear here -->
+                <div class="message ai-message">
+                    <div class="message-content">
+                        🚀 Welcome to JIET's cosmic academic universe! I am NOVA, your Navigation Orbital Venture Assistant. Where would you like to explore today?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Enter destination (e.g., 'Take me to CSE Data Structures Lab')..." autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Load Supabase Library from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Load your Supabase initialization script -->
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script src="js/campusData.js"></script>
+    <script src="js/navigationEngine.js"></script>
+    <script src="js/chatEngine.js"></script>
+    <script src="js/mapController.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
